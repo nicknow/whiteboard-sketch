@@ -1,0 +1,26 @@
+{
+  "name": "whiteboard-sketch",
+  "owner": {
+    "name": "Nicolas Nowinski"
+  },
+  "metadata": {
+    "description": "Turn text, screenshots, slides, or diagrams into hand-drawn whiteboard sketches.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "whiteboard-sketch",
+      "description": "Turn text, screenshots, slides, diagrams, or images into a readable hand-drawn whiteboard sketch in Classic, Accent, or Workshop style.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Nicolas Nowinski"
+      },
+      "homepage": "https://github.com/nicknow/whiteboard-sketch",
+      "repository": "https://github.com/nicknow/whiteboard-sketch",
+      "license": "MIT",
+      "source": "./",
+      "strict": false,
+      "skills": ["./"]
+    }
+  ]
+}
