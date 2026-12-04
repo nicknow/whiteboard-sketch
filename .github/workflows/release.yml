@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag matches plugin version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version=$(jq -r '.plugins[0].version' .claude-plugin/marketplace.json)
+          if [ "$tag" != "$version" ]; then
+            echo "::error::Tag v$tag does not match marketplace.json version $version"
+            exit 1
+          fi
+
+      - name: Build skill ZIP
+        run: |
+          git archive --format=zip --prefix=whiteboard-sketch/ \
+            -o whiteboard-sketch.zip HEAD \
+            SKILL.md references LICENSE README.md
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" whiteboard-sketch.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" whiteboard-sketch.zip \
+              --title "$GITHUB_REF_NAME" --generate-notes
+          fi

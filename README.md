@@ -2,6 +2,8 @@
 
 An Agent Skill that turns text, screenshots, slides, diagrams, or images into a readable, hand-drawn whiteboard sketch. It keeps the source content accurate (labels, numbers, ordering, and arrow directions) and offers three visual styles.
 
+**[⬇ Download whiteboard-sketch.zip](https://github.com/nicknow/whiteboard-sketch/releases/latest/download/whiteboard-sketch.zip)** (latest version, see [Installation](#installation))
+
 ![Classic style example](references/classic.png)
 
 ## Contents
@@ -10,6 +12,8 @@ An Agent Skill that turns text, screenshots, slides, diagrams, or images into a 
 whiteboard-sketch/
 ├── .claude-plugin/
 │   └── marketplace.json # Lets Claude Code install this repo as a plugin
+├── .github/workflows/
+│   └── release.yml      # Builds the release ZIP when a version tag is pushed
 ├── SKILL.md             # Skill entry point: instructions, workflow, and style specs
 ├── README.md            # This file
 ├── LICENSE              # MIT License
@@ -54,9 +58,26 @@ git clone https://github.com/nicknow/whiteboard-sketch ~/.claude/skills/whiteboa
 
 To update later, run `git pull` in that folder.
 
-### Upload a ZIP
+### Download the ZIP (no commands needed)
 
-For claude.ai or other apps that import skills as a ZIP, download the ZIP from the [latest release](https://github.com/nicknow/whiteboard-sketch/releases/latest) and upload it in your app's skill settings.
+First, download **[whiteboard-sketch.zip](https://github.com/nicknow/whiteboard-sketch/releases/latest/download/whiteboard-sketch.zip)**. This link always gives you the latest version.
+
+> Don't use GitHub's green **Code → Download ZIP** button. That ZIP has a differently named folder and extra repository files, so it won't install correctly.
+
+**Apps that upload skills (such as claude.ai):**
+
+1. Open your app's skill settings. In claude.ai, that's under **Settings → Capabilities**.
+2. Upload `whiteboard-sketch.zip` as it is. Don't unzip it first.
+
+**Apps that load skills from a folder (such as Claude Code):**
+
+1. Unzip `whiteboard-sketch.zip`. You'll get a folder named `whiteboard-sketch`.
+2. Move that folder into your skills folder. For Claude Code, that's `~/.claude/skills/` (on Windows, `C:\Users\<your-name>\.claude\skills\`). Create the `skills` folder if it doesn't exist.
+3. Check that the path is `.../skills/whiteboard-sketch/SKILL.md`, not one folder deeper.
+
+To update, download the ZIP again and replace the folder or re-upload it.
+
+Older versions are on the [Releases page](https://github.com/nicknow/whiteboard-sketch/releases).
 
 ## Styles
 
@@ -102,6 +123,18 @@ Ask the agent in plain language and include or attach your source material:
 ## Privacy
 
 Don't add your own source images, generated business diagrams, or other private content to this skill or its `references/` folder. The package is meant to be reusable and shareable.
+
+## Publishing a new version
+
+1. Commit your changes and raise `version` in `.claude-plugin/marketplace.json` (both the `metadata` and `plugins` entries).
+2. Tag the commit with the same version and push it:
+
+   ```bash
+   git tag v1.1.0
+   git push origin main v1.1.0
+   ```
+
+The [Release workflow](.github/workflows/release.yml) then builds `whiteboard-sketch.zip` and publishes it to a new GitHub release. The workflow stops if the tag and the `marketplace.json` version don't match.
 
 ## License
 
